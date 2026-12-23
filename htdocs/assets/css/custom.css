@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Custom Styles - Portal Terpadu SPPMHKP Kupang (BPPMHKP KKP)
+   Shape Consistency Lock:
+   - Cards, map container, photo frames: 12px (0.75rem / rounded-xl)
+   - Buttons, inputs, filter controls: 8px (0.5rem / rounded-lg)
+   Color Tokens (Marine KKP Palette):
+   - Primary: #0B2C5F (Ocean Navy Blue)
+   - Secondary: #0E7490 (Marine Teal)
+   - Accent CTA: #D97706 (Amber Gold, paired with #091322 text for AA+ contrast)
+   ========================================================================== */
+
+:root {
+  --kkp-navy: #0B2C5F;
+  --kkp-teal: #0E7490;
+  --kkp-amber: #D97706;
+  --kkp-amber-hover: #F59E0B;
+  --surface-light: #F8FAFC;
+  --surface-dark: #091322;
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactile active press feedback */
+.btn-tactile {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.98) translateY(1px);
+}
+
+/* Tinted elevation shadow (light mode uses navy tint, never pure black) */
+.card-surface {
+  box-shadow: 0 1px 2px rgba(11, 44, 95, 0.05),
+              0 8px 24px -12px rgba(11, 44, 95, 0.08);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms ease,
+              box-shadow 220ms ease;
+}
+
+.card-surface:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(11, 44, 95, 0.08),
+              0 16px 32px -12px rgba(14, 116, 144, 0.14);
+}
+
+.dark .card-surface {
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4),
+              0 10px 28px -14px rgba(2, 6, 23, 0.65);
+}
+
+.dark .card-surface:hover {
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.55),
+              0 18px 36px -12px rgba(14, 116, 144, 0.22);
+}
+
+/* Subtle IntersectionObserver section reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-surface:hover,
+  .btn-tactile:active {
+    transform: none;
+  }
+}
+
+/* Skeleton shimmer animation */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shimmer-slide 1.4s infinite;
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+}
+
+@keyframes shimmer-slide {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}
+
+/* Custom scrollbar for KNMP location list */
+.knmp-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.knmp-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.knmp-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+
+/* Leaflet map overrides for consistent theme & typography */
+.leaflet-container {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 30px -8px rgba(11, 44, 95, 0.22);
+  padding: 0.25rem;
+}
+
+.leaflet-popup-content {
+  margin: 0.75rem 0.875rem;
+  line-height: 1.5;
+  min-width: 220px;
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background-color: #0F1D32;
+  color: #F1F5F9;
+  border: 1px solid #1E3557;
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(9, 19, 34, 0.8) !important;
+  color: #94A3B8 !important;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #38BDF8 !important;
+}
+
+/* Custom Leaflet marker divIcon reset */
+.kkp-marker-pin {
+  background: transparent;
+  border: none;
+}

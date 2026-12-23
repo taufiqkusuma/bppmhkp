@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "synced_at": "2026-12-23T10:13:15+08:00",
+    "synced_label": "23 Dec 2026, 10:13 WITA",
+    "source_url": "https://kkp.go.id/unit-kerja/bppmhkp/upt/stasiun-ppmhkp-kupang.html",
+    "sync_status": "synced"
+  },
+  "instansi": {
+    "nama": "Stasiun Pengendalian dan Pengawasan Mutu Hasil Kelautan dan Perikanan Kupang",
+    "nama_singkat": "Stasiun PPMHKP Kupang",
+    "unit_eselon_1": "Badan Pengendalian dan Pengawasan Mutu Hasil Kelautan dan Perikanan (BPPMHKP)",
+    "kementerian": "Kementerian Kelautan dan Perikanan Republik Indonesia",
+    "tugas_pokok": "Melaksanakan pengendalian dan pengawasan penjaminan mutu serta keamanan hasil kelautan dan perikanan mulai dari hulu hingga hilir di seluruh wilayah Provinsi Nusa Tenggara Timur.",
+    "wilayah_kerja": "Provinsi Nusa Tenggara Timur"
+  },
+  "pimpinan": {
+    "nama": "Tumpak Benny Sari Alam Haro",
+    "jabatan": "Kepala Stasiun PPMHKP Kupang",
+    "foto_lokal": "assets/img/kepala-stasiun.webp",
+    "foto_resmi_url": "https://kkp.go.id/storage/profil/Tumpak.png"
+  },
+  "kontak": {
+    "alamat": "Jl. Ade Irma No. 06 Walikota, Kec. Kelapa Lima, Kota Kupang, Provinsi NTT",
+    "telepon": "(0380) 8479044",
+    "email": "sppmhkp.kupang@kkp.go.id",
+    "lat": -10.157821,
+    "lng": 123.615863,
+    "sosial": {
+      "youtube": "https://www.youtube.com/@bkipmkupang4325",
+      "tiktok": "https://www.tiktok.com/@bppmhkpkupang?_t=8pNWYKwUgNs&_r=1",
+      "instagram": "https://www.instagram.com/bppmhkpkupang/"
+    }
+  },
+  "layanan": [
+    {
+      "nama": "SIAPMUTU BPPMHKP",
+      "url": "https://siapmutu.kkp.go.id/"
+    },
+    {
+      "nama": "Informasi Publik PPID",
+      "url": "https://ppid.kkp.go.id/upt/stasiun-ppmhkp-kupang/"
+    },
+    {
+      "nama": "Profil Resmi KKP",
+      "url": "https://kkp.go.id/unit-kerja/bppmhkp/upt/stasiun-ppmhkp-kupang.html"
+    }
+  ]
+}

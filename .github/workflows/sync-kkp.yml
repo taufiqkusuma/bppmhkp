@@ -1,0 +1,53 @@
+name: Sinkronisasi Otomatis Data KKP dan KNMP NTT
+
+on:
+  schedule:
+    # Berjalan otomatis setiap hari pukul 06:00 WITA (22:00 UTC)
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-kkp-data:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow for image optimization
+        run: pip install pillow
+
+      - name: Run official KKP & e-KNMP sync script
+        run: python scripts/sync_kkp.py --download-assets
+
+      - name: Commit updated JSON and assets if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add htdocs/data/profile.json htdocs/data/knmp-ntt.json htdocs/assets/img/kepala-stasiun.webp
+          if git diff --staged --quiet; then
+            echo "Tidak ada perubahan data dari server resmi KKP."
+          else
+            git commit -m "chore(sync): perbarui data resmi profil KKP dan sebaran KNMP NTT"
+            git push
+          fi
+
+      # Deploy otomatis ke InfinityFree bila GitHub Secrets FTP sudah diisi
+      - name: Deploy htdocs to InfinityFree via FTP
+        if: ${{ env.FTP_SERVER != '' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./htdocs/
+          server-dir: /htdocs/

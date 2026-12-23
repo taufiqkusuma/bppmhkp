@@ -1,0 +1,50 @@
+[
+  {
+    "id": "skp",
+    "nama": "Portal Inspeksi SKP",
+    "kategori": "Kepegawaian",
+    "deskripsi": "Otomatisasi penyusunan dan inspeksi Sasaran Kinerja Pegawai (SKP) internal stasiun.",
+    "url": "https://sites.google.com/view/sistem-otomatisasi-skp/",
+    "icon": "clipboard-check"
+  },
+  {
+    "id": "analisis",
+    "nama": "Dashboard Analisis",
+    "kategori": "Analisis & Data",
+    "deskripsi": "Pemantauan data pengujian, sertifikasi mutu, dan capaian kinerja pengawasan hasil perikanan.",
+    "url": "https://sites.google.com/view/dashboard-analisishkkp",
+    "icon": "bar-chart-3"
+  },
+  {
+    "id": "sosl",
+    "nama": "SOSL (Otomasi Bukti Lembur)",
+    "kategori": "Kepegawaian",
+    "deskripsi": "Pencatatan dan penerbitan dokumen bukti pelaksanaan kerja lembur pegawai secara terstruktur.",
+    "url": "https://sites.google.com/view/sistem-otomasi-bukti-lembur/sistem-otomasi-bukti-lembur",
+    "icon": "clock"
+  },
+  {
+    "id": "surat-tugas",
+    "nama": "E-Surat Pengajuan Tugas",
+    "kategori": "Persuratan",
+    "deskripsi": "Pengajuan dan pelacakan penerbitan surat tugas inspeksi maupun perjalanan dinas pegawai.",
+    "url": "https://sites.google.com/view/e-suratpengajuan-tugas/surat-tugas",
+    "icon": "file-text"
+  },
+  {
+    "id": "ekgb",
+    "nama": "E-KGB (Sistem Otomasi KGB)",
+    "kategori": "Kepegawaian",
+    "deskripsi": "Pengelolaan jadwal dan penerbitan administrasi Kenaikan Gaji Berkala (KGB) pegawai.",
+    "url": "https://sites.google.com/view/e-kenaikangaji-baru/e-kgb",
+    "icon": "trending-up"
+  },
+  {
+    "id": "siarsip",
+    "nama": "SI-ARSIP BPPMHKP Kupang",
+    "kategori": "Persuratan",
+    "deskripsi": "Repositori digital surat masuk, surat keluar, dan dokumen arsip kedinasan SPPMHKP Kupang.",
+    "url": "https://sites.google.com/view/siarsip-bppmhkp/si-arsip",
+    "icon": "archive"
+  }
+]
