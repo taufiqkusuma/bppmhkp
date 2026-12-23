@@ -14,7 +14,7 @@
     wheelNextBtn: document.getElementById("wheel-next-btn"),
     wheelAutoplayBtn: document.getElementById("wheel-autoplay-btn"),
     spotlightCard: document.getElementById("app-spotlight"),
-    grid: document.getElementById("apps-grid"),
+    filterMatchesBox: document.getElementById("apps-filter-matches"),
     searchInput: document.getElementById("app-search"),
     clearSearchBtn: document.getElementById("clear-search"),
     filterContainer: document.getElementById("category-filters"),
@@ -223,41 +223,59 @@
       CATEGORY_BADGE_MAP[app.kategori] ||
       "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700";
 
+    const cleanHost = (() => {
+      try {
+        return new URL(app.url).hostname;
+      } catch (_) {
+        return "sites.google.com";
+      }
+    })();
+
     elements.spotlightCard.innerHTML = `
-      <div class="flex items-start justify-between gap-3 mb-2.5">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-lg bg-[#D97706]/15 text-[#B45309] dark:text-amber-400 flex items-center justify-center shrink-0">
-            <i data-lucide="${escapeHtml(app.icon || "app-window")}" class="w-5 h-5" aria-hidden="true"></i>
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <span class="inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded-md border ${badgeStyle}">
+            ${escapeHtml(app.kategori)}
+          </span>
+          <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
+            0${index + 1} / 0${allApps.length}
+          </span>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#D97706]/15 text-[#B45309] dark:text-amber-400 flex items-center justify-center shrink-0">
+            <i data-lucide="${escapeHtml(app.icon || "app-window")}" class="w-6 h-6" aria-hidden="true"></i>
           </div>
           <div class="min-w-0">
-            <span class="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border mb-1 ${badgeStyle}">
-              ${escapeHtml(app.kategori)}
-            </span>
-            <h3 class="text-base sm:text-lg font-extrabold text-[#0B2C5F] dark:text-slate-100 tracking-tight truncate">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-[#0B2C5F] dark:text-slate-100 tracking-tight leading-snug">
               ${escapeHtml(app.nama)}
             </h3>
+            <p class="text-xs font-mono text-[#0E7490] dark:text-teal-300 mt-1">
+              ${escapeHtml(cleanHost)}
+            </p>
           </div>
         </div>
-        <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-          0${index + 1}/0${allApps.length}
-        </span>
+
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          ${escapeHtml(app.deskripsi)}
+        </p>
       </div>
-      <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-        ${escapeHtml(app.deskripsi)}
-      </p>
-      <div class="flex items-center justify-between gap-3">
-        <a
-          href="${escapeHtml(app.url)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-tactile inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#F59E0B] text-[#091322] text-sm font-bold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C5F] dark:focus-visible:ring-white"
-        >
-          <span>Buka Sistem</span>
-          <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
-        </a>
-        <span class="text-xs text-slate-500 dark:text-slate-400">
-          Aktif di roda aplikasi
-        </span>
+
+      <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <a
+            href="${escapeHtml(app.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D97706] hover:bg-[#F59E0B] text-[#091322] text-sm font-bold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C5F] dark:focus-visible:ring-white"
+          >
+            <span>Buka Sistem</span>
+            <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            Atau klik langsung ikon di roda
+          </span>
+        </div>
       </div>
     `;
     renderIcons();
@@ -289,9 +307,9 @@
   }
 
   function renderApps(syncWheelToMatch = false) {
-    if (!elements.grid) return;
     const normalizedQuery = searchQuery.trim().toLowerCase();
     const filtered = getFilteredAppsWithIndex();
+    const hasActiveFilter = activeCategory !== "Semua" || normalizedQuery.length > 0;
 
     if (elements.resultCount) {
       elements.resultCount.textContent = `Menampilkan ${filtered.length} dari ${allApps.length} sistem internal`;
@@ -302,7 +320,6 @@
     }
 
     if (toolWheel) {
-      const hasActiveFilter = activeCategory !== "Semua" || normalizedQuery.length > 0;
       const matchSet = hasActiveFilter ? new Set(filtered.map((item) => item.index)) : null;
       toolWheel.setMatchedIndices(matchSet);
       if (syncWheelToMatch && filtered.length > 0) {
@@ -314,54 +331,49 @@
     }
 
     if (filtered.length === 0) {
-      elements.grid.innerHTML = "";
-      elements.grid.classList.add("hidden");
+      elements.spotlightCard?.classList.add("hidden");
+      elements.filterMatchesBox?.classList.add("hidden");
       elements.emptyState?.classList.remove("hidden");
       renderIcons();
       return;
     }
 
     elements.emptyState?.classList.add("hidden");
-    elements.grid.classList.remove("hidden");
+    elements.spotlightCard?.classList.remove("hidden");
 
-    // 2-column compact direct-launch links matching left wheel height
-    elements.grid.innerHTML = filtered
-      .map(({ app, index }) => {
-        const isActive = index === activeAppIndex;
-        const badgeStyle =
-          CATEGORY_BADGE_MAP[app.kategori] ||
-          "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700";
-
-        const activeCardClasses = isActive
-          ? "border-[#D97706] bg-amber-50/55 dark:border-[#D97706] dark:bg-amber-950/20"
-          : "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F1D32] hover:border-[#0E7490] dark:hover:border-teal-500";
-
-        return `
-          <a
-            href="${escapeHtml(app.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-app-index="${index}"
-            class="card-surface group rounded-xl border p-3.5 transition-colors flex flex-col justify-between gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] ${activeCardClasses}"
-          >
-            <div class="flex items-start justify-between gap-2">
-              <div class="w-9 h-9 rounded-lg ${isActive ? "bg-[#D97706] text-[#091322]" : "bg-[#0B2C5F]/10 dark:bg-teal-500/15 text-[#0B2C5F] dark:text-teal-300"} flex items-center justify-center shrink-0">
-                <i data-lucide="${escapeHtml(app.icon || "app-window")}" class="w-4 h-4" aria-hidden="true"></i>
-              </div>
-              <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0B2C5F] dark:group-hover:text-amber-400 transition-colors shrink-0 mt-1" aria-hidden="true"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug mb-1">
-                ${escapeHtml(app.nama)}
-              </div>
-              <span class="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded border ${badgeStyle}">
-                ${escapeHtml(app.kategori)}
-              </span>
-            </div>
-          </a>
+    // Show concise quick-switch pills ONLY when searching or filtering by category
+    if (elements.filterMatchesBox) {
+      if (hasActiveFilter) {
+        elements.filterMatchesBox.classList.remove("hidden");
+        elements.filterMatchesBox.innerHTML = `
+          <div class="text-xs font-bold text-slate-600 dark:text-slate-300">
+            Hasil Filter (${filtered.length} sistem):
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${filtered
+              .map(({ app, index }) => {
+                const isActive = index === activeAppIndex;
+                const cls = isActive
+                  ? "bg-[#0B2C5F] text-white border-[#0B2C5F] dark:bg-[#D97706] dark:text-[#091322] dark:border-[#D97706]"
+                  : "bg-[#F8FAFC] text-slate-700 border-slate-200 hover:border-[#0E7490] dark:bg-[#091322] dark:text-slate-200 dark:border-slate-700";
+                return `
+                  <button
+                    type="button"
+                    data-match-index="${index}"
+                    class="btn-tactile cursor-pointer px-3 py-1.5 rounded-lg border text-xs font-semibold ${cls}"
+                  >
+                    ${escapeHtml(app.nama)}
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
         `;
-      })
-      .join("");
+      } else {
+        elements.filterMatchesBox.classList.add("hidden");
+        elements.filterMatchesBox.innerHTML = "";
+      }
+    }
 
     renderIcons();
   }
@@ -431,7 +443,8 @@
       renderApps(false);
     } catch (error) {
       console.error("Gagal memuat data aplikasi:", error);
-      elements.grid?.classList.add("hidden");
+      elements.spotlightCard?.classList.add("hidden");
+      elements.filterMatchesBox?.classList.add("hidden");
       elements.emptyState?.classList.add("hidden");
       elements.errorState?.classList.remove("hidden");
       renderIcons();
@@ -471,15 +484,15 @@
       renderApps(true);
     });
 
-    // Hovering a card on the right smoothly focuses that app on the wheel
-    elements.grid?.addEventListener("mouseenter", (event) => {
-      const card = event.target.closest("a[data-app-index]");
-      if (!card) return;
-      const idx = Number(card.dataset.appIndex);
-      if (!Number.isNaN(idx) && idx !== activeAppIndex) {
+    // Clicking a contextual filter match rotates wheel & updates detail panel
+    elements.filterMatchesBox?.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-match-index]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.matchIndex);
+      if (!Number.isNaN(idx)) {
         toolWheel?.goTo(idx);
       }
-    }, true);
+    });
 
     elements.wheelPrevBtn?.addEventListener("click", () => {
       toolWheel?.step(-1);
