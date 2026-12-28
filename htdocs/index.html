@@ -38,9 +38,11 @@
       theme: {
         extend: {
           colors: {
-            "kkp-navy": "#0B2C5F",
-            "kkp-teal": "#0E7490",
-            "kkp-amber": "#D97706",
+            "kkp-navy": "#083169",
+            "kkp-cobalt": "#0F5A9E",
+            "kkp-cobalt-bright": "#1669B9",
+            "kkp-cobalt-deep": "#0D4A8B",
+            "kkp-lime": "#D8DF5A",
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', "sans-serif"],
@@ -62,24 +64,24 @@
   <!-- Custom Styles -->
   <link rel="stylesheet" href="assets/css/custom.css" />
 </head>
-<body class="bg-[#F8FAFC] dark:bg-[#091322] text-slate-900 dark:text-slate-100 antialiased selection:bg-[#D97706]/25 overflow-x-clip">
+<body class="bg-[#F6F9FC] dark:bg-[#071B36] text-slate-900 dark:text-slate-100 antialiased selection:bg-[#D8DF5A]/45 overflow-x-clip">
   <!-- Skip Link for Keyboard Navigation -->
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#0B2C5F] focus:text-white focus:font-semibold focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#083169] focus:text-white focus:font-semibold focus:outline-none focus:ring-2 focus:ring-[#C9DE5D]"
   >
     Langsung ke konten utama
   </a>
 
   <!-- Sticky Single-Line Navbar (max height 72px) -->
-  <header class="sticky top-0 z-50 h-16 md:h-[72px] bg-[#F8FAFC]/95 dark:bg-[#091322]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+  <header class="sticky top-0 z-50 h-16 md:h-[72px] bg-[#F6F9FC]/95 dark:bg-[#071B36]/95 backdrop-blur-md border-b border-[#D3E0EE]/90 dark:border-[#1B3D6B]/80">
     <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
       <!-- Brand Lockup with Official KKP & BPPMHKP Logos -->
       <a
         href="#beranda"
-        class="flex items-center gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded-lg py-1"
+        class="flex items-center gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] rounded-lg py-1"
       >
-        <div class="flex items-center gap-2 px-2 py-1 rounded-lg bg-white/95 border border-slate-200/80 dark:border-slate-700 shrink-0">
+        <div class="flex items-center gap-2 px-2 py-1 rounded-lg bg-white/95 border border-[#D3E0EE] dark:border-[#1B3D6B] shrink-0">
           <img
             src="assets/img/logo-kkp.webp"
             alt="Logo Resmi Kementerian Kelautan dan Perikanan"
@@ -98,10 +100,10 @@
           />
         </div>
         <div class="min-w-0">
-          <div class="text-sm sm:text-base font-extrabold text-[#0B2C5F] dark:text-slate-100 tracking-tight truncate">
+          <div class="text-sm sm:text-base font-extrabold text-[#083169] dark:text-slate-100 tracking-tight truncate">
             Stasiun PPMHKP Kupang
           </div>
-          <div class="text-[11px] font-semibold text-[#0E7490] dark:text-teal-300 truncate">
+          <div class="text-[11px] font-semibold text-[#0F5A9E] dark:text-[#C9DE5D] truncate">
             BPPMHKP KKP
           </div>
         </div>
@@ -109,19 +111,19 @@
 
       <!-- Desktop Single-Line Navigation -->
       <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-6">
-        <a href="#beranda" class="text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#0B2C5F] dark:hover:text-amber-400 transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded">
+        <a href="#beranda" class="text-sm font-medium text-[#083169]/85 dark:text-slate-200 hover:text-[#0F5A9E] dark:hover:text-[#C9DE5D] transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] rounded">
           Beranda
         </a>
-        <a href="#profil" class="text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#0B2C5F] dark:hover:text-amber-400 transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded">
+        <a href="#profil" class="text-sm font-medium text-[#083169]/85 dark:text-slate-200 hover:text-[#0F5A9E] dark:hover:text-[#C9DE5D] transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] rounded">
           Profil
         </a>
-        <a href="#portal-aplikasi" class="text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#0B2C5F] dark:hover:text-amber-400 transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded">
+        <a href="#portal-aplikasi" class="text-sm font-medium text-[#083169]/85 dark:text-slate-200 hover:text-[#0F5A9E] dark:hover:text-[#C9DE5D] transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] rounded">
           Portal Aplikasi
         </a>
-        <a href="#peta-knmp" class="text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#0B2C5F] dark:hover:text-amber-400 transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded">
+        <a href="#peta-knmp" class="text-sm font-medium text-[#083169]/85 dark:text-slate-200 hover:text-[#0F5A9E] dark:hover:text-[#C9DE5D] transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] rounded">
           Peta KNMP NTT
         </a>
-        <a href="#kontak" class="text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#0B2C5F] dark:hover:text-amber-400 transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded">
+        <a href="#kontak" class="text-sm font-medium text-[#083169]/85 dark:text-slate-200 hover:text-[#0F5A9E] dark:hover:text-[#C9DE5D] transition-colors whitespace-nowrap py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] rounded">
           Kontak
         </a>
 
@@ -129,7 +131,7 @@
           id="theme-toggle"
           type="button"
           aria-label="Aktifkan mode gelap"
-          class="btn-tactile cursor-pointer w-11 h-11 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F1D32] text-slate-700 dark:text-slate-200 hover:border-[#0E7490] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
+          class="btn-tactile cursor-pointer w-11 h-11 rounded-lg border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#0B2547] text-[#083169] dark:text-slate-200 hover:border-[#0F5A9E] dark:hover:border-[#C9DE5D] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D]"
         >
           <i data-lucide="moon" class="w-5 h-5" aria-hidden="true"></i>
         </button>
@@ -141,7 +143,7 @@
           id="theme-toggle-mobile"
           type="button"
           aria-label="Aktifkan mode gelap"
-          class="btn-tactile cursor-pointer w-11 h-11 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F1D32] text-slate-700 dark:text-slate-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
+          class="btn-tactile cursor-pointer w-11 h-11 rounded-lg border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#0B2547] text-[#083169] dark:text-slate-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D]"
         >
           <i data-lucide="moon" class="w-5 h-5" aria-hidden="true"></i>
         </button>
@@ -151,7 +153,7 @@
           aria-label="Buka menu navigasi"
           aria-expanded="false"
           aria-controls="mobile-menu"
-          class="btn-tactile cursor-pointer w-11 h-11 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F1D32] text-slate-700 dark:text-slate-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
+          class="btn-tactile cursor-pointer w-11 h-11 rounded-lg border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#0B2547] text-[#083169] dark:text-slate-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D]"
         >
           <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
         </button>
@@ -161,14 +163,14 @@
     <!-- Mobile Dropdown Menu -->
     <div
       id="mobile-menu"
-      class="hidden lg:hidden border-b border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#091322] px-4 py-3 shadow-lg"
+      class="hidden lg:hidden border-b border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#071B36] px-4 py-3 shadow-lg"
     >
       <nav aria-label="Navigasi Mobile" class="flex flex-col gap-1">
-        <a href="#beranda" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-800">Beranda</a>
-        <a href="#profil" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-800">Profil</a>
-        <a href="#portal-aplikasi" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-800">Portal Aplikasi</a>
-        <a href="#peta-knmp" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-800">Peta KNMP NTT</a>
-        <a href="#kontak" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-slate-800">Kontak</a>
+        <a href="#beranda" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-[#083169] dark:text-slate-100 hover:bg-[#E3EFFB] dark:hover:bg-[#0B2547]">Beranda</a>
+        <a href="#profil" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-[#083169] dark:text-slate-100 hover:bg-[#E3EFFB] dark:hover:bg-[#0B2547]">Profil</a>
+        <a href="#portal-aplikasi" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-[#083169] dark:text-slate-100 hover:bg-[#E3EFFB] dark:hover:bg-[#0B2547]">Portal Aplikasi</a>
+        <a href="#peta-knmp" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-[#083169] dark:text-slate-100 hover:bg-[#E3EFFB] dark:hover:bg-[#0B2547]">Peta KNMP NTT</a>
+        <a href="#kontak" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-[#083169] dark:text-slate-100 hover:bg-[#E3EFFB] dark:hover:bg-[#0B2547]">Kontak</a>
       </nav>
     </div>
   </header>
@@ -177,34 +179,40 @@
     <!-- SECTION 1: Asymmetric Split Hero -->
     <section
       id="beranda"
-      class="pt-10 pb-14 md:pt-14 md:pb-20 border-b border-slate-200/80 dark:border-slate-800/80"
+      class="pt-10 pb-14 md:pt-14 md:pb-20 bg-gradient-to-br from-[#ECF4FD] via-[#F6F9FC] to-[#E3EFFB] dark:from-[#071B36] dark:via-[#082245] dark:to-[#0A2C59] border-b border-[#D3E0EE]/90 dark:border-[#1B3D6B]/80"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left Copy Column (max 4 text elements) -->
           <div class="lg:col-span-6 space-y-5">
-            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#0E7490] dark:text-teal-300">
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#0F5A9E] dark:text-[#C9DE5D]">
               BPPMHKP - KEMENTERIAN KELAUTAN DAN PERIKANAN
             </p>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B2C5F] dark:text-slate-50 tracking-tight leading-[1.12]">
-              Portal Terpadu Stasiun PPMHKP Kupang
-            </h1>
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-[48ch]">
+            <div class="space-y-3">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#083169] dark:text-slate-50 tracking-tight leading-[1.12]">
+                Portal Terpadu Stasiun PPMHKP Kupang
+              </h1>
+              <div class="flex items-center gap-2" aria-hidden="true">
+                <span class="h-1 w-24 rounded-full bg-[#C9DE5D]"></span>
+                <span class="h-1 w-8 rounded-full bg-[#1669B9]"></span>
+              </div>
+            </div>
+            <p class="text-base sm:text-lg text-[#2C476D] dark:text-slate-200 leading-relaxed max-w-[48ch]">
               Akses cepat enam sistem kerja internal pegawai, profil resmi instansi, dan peta sebaran KNMP Provinsi NTT.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#portal-aplikasi"
-                class="btn-tactile inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#D97706] hover:bg-[#F59E0B] text-[#091322] font-bold text-sm sm:text-base whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C5F] dark:focus-visible:ring-white"
+                class="btn-tactile inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#D8DF5A] hover:bg-[#C9DE5D] text-[#083169] font-bold text-sm sm:text-base whitespace-nowrap shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#083169] dark:focus-visible:ring-white"
               >
                 <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
                 <span>Buka Portal Aplikasi</span>
               </a>
               <a
                 href="#peta-knmp"
-                class="btn-tactile inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F1D32] hover:border-[#0B2C5F] dark:hover:border-teal-400 text-[#0B2C5F] dark:text-slate-100 font-semibold text-sm sm:text-base whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
+                class="btn-tactile inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-[#1669B9]/40 dark:border-[#2B6CB8] bg-white dark:bg-[#0B2547] hover:border-[#0F5A9E] hover:bg-[#EDF4FC] dark:hover:bg-[#103361] text-[#083169] dark:text-slate-100 font-semibold text-sm sm:text-base whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D]"
               >
-                <i data-lucide="map-pin" class="w-4 h-4 text-[#0E7490] dark:text-teal-300" aria-hidden="true"></i>
+                <i data-lucide="map-pin" class="w-4 h-4 text-[#0F5A9E] dark:text-[#C9DE5D]" aria-hidden="true"></i>
                 <span>Jelajahi Peta KNMP</span>
               </a>
             </div>
@@ -212,7 +220,7 @@
 
           <!-- Right Editorial Visual Asset -->
           <div class="lg:col-span-6">
-            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 shadow-lg shadow-[#0B2C5F]/10 dark:shadow-black/40">
+            <div class="rounded-xl overflow-hidden border-2 border-[#1669B9]/25 dark:border-[#1B3D6B] bg-[#0D4A8B] shadow-lg shadow-[#0D4A8B]/15 dark:shadow-black/50">
               <img
                 src="assets/img/hero-kupang.webp"
                 alt="Pelabuhan perikanan pesisir Kupang pada pagi hari dengan perahu nelayan dan perairan biru jernih"
@@ -230,11 +238,11 @@
     <!-- SECTION 2: Profil Instansi (Editorial Two-Column Layout + Leadership Portrait, No Eyebrow) -->
     <section
       id="profil"
-      class="py-16 md:py-20 bg-white dark:bg-[#0C182B] border-b border-slate-200/80 dark:border-slate-800/80"
+      class="py-16 md:py-20 bg-white dark:bg-[#0A203E] border-b border-[#D3E0EE]/90 dark:border-[#1B3D6B]/80"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-block">
         <div class="max-w-[65ch] mb-10">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B2C5F] dark:text-slate-50 tracking-tight mb-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#083169] dark:text-slate-50 tracking-tight mb-3">
             Profil Stasiun PPMHKP Kupang
           </h2>
           <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -245,7 +253,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <!-- Left Photo -->
           <div class="lg:col-span-5 space-y-4">
-            <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
+            <div class="rounded-xl overflow-hidden border border-[#D3E0EE] dark:border-[#1B3D6B] bg-slate-100 dark:bg-slate-900">
               <img
                 src="assets/img/lab-inspeksi.webp"
                 alt="Petugas pengawas mutu hasil kelautan dan perikanan memeriksa sampel ikan di laboratorium"
@@ -256,7 +264,7 @@
               />
             </div>
 
-            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] px-4 py-3 flex items-center justify-between gap-3 text-xs">
+            <div class="rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] px-4 py-3 flex items-center justify-between gap-3 text-xs">
               <span id="profile-sync-label" class="font-medium text-slate-600 dark:text-slate-300">
                 Data profil resmi tersinkron dari kkp.go.id
               </span>
@@ -264,7 +272,7 @@
                 href="https://kkp.go.id/unit-kerja/bppmhkp/upt/stasiun-ppmhkp-kupang.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-bold text-[#0E7490] dark:text-teal-300 hover:underline shrink-0"
+                class="font-bold text-[#0F5A9E] dark:text-[#C9DE5D] hover:underline shrink-0"
               >
                 Sumber KKP
               </a>
@@ -274,8 +282,8 @@
           <!-- Right Structured Leadership & Institutional Facts -->
           <div class="lg:col-span-7 space-y-6">
             <!-- Kepala Stasiun Leadership Card with Official Photo -->
-            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] p-5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-5">
-              <div class="w-28 sm:w-28 mx-auto sm:mx-0 shrink-0 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-200 dark:bg-slate-800">
+            <div class="rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] p-5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-5">
+              <div class="w-28 sm:w-28 mx-auto sm:mx-0 shrink-0 rounded-xl overflow-hidden border border-[#BFD7F2] dark:border-[#244E85] bg-slate-200 dark:bg-slate-800">
                 <img
                   id="profile-kepala-foto"
                   src="assets/img/kepala-stasiun.webp"
@@ -283,14 +291,15 @@
                   width="480"
                   height="576"
                   loading="lazy"
+                  onerror="this.onerror=null;this.src='https://kkp.go.id/storage/profil/Tumpak.png';"
                   class="w-full h-auto aspect-[5/6] object-cover object-top block"
                 />
               </div>
               <div class="space-y-1.5">
-                <div class="text-xs font-bold text-[#0E7490] dark:text-teal-300">
+                <div class="text-xs font-bold text-[#0F5A9E] dark:text-[#C9DE5D]">
                   Pimpinan Unit Pelaksana Teknis
                 </div>
-                <h3 id="profile-kepala-nama" class="text-lg sm:text-xl font-extrabold text-[#0B2C5F] dark:text-slate-100 tracking-tight">
+                <h3 id="profile-kepala-nama" class="text-lg sm:text-xl font-extrabold text-[#083169] dark:text-slate-100 tracking-tight">
                   Tumpak Benny Sari Alam Haro
                 </h3>
                 <p id="profile-kepala-jabatan" class="text-sm font-semibold text-slate-700 dark:text-slate-300">
@@ -303,7 +312,7 @@
             </div>
 
             <div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">
+              <h3 class="text-lg font-bold text-[#083169] dark:text-slate-100 mb-2">
                 Tugas Pokok dan Fungsi
               </h3>
               <p id="profile-tugas" class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-[65ch]">
@@ -312,29 +321,29 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-              <div class="sm:col-span-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] p-4 text-center sm:text-left">
-                <div class="text-xs font-semibold text-[#0E7490] dark:text-teal-300 mb-1">
+              <div class="sm:col-span-4 rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] p-4 text-center sm:text-left">
+                <div class="text-xs font-semibold text-[#0F5A9E] dark:text-[#C9DE5D] mb-1">
                   Wilayah Kerja
                 </div>
-                <div id="profile-wilayah" class="text-sm font-bold text-slate-900 dark:text-slate-100">
+                <div id="profile-wilayah" class="text-sm font-bold text-[#083169] dark:text-slate-100">
                   Provinsi Nusa Tenggara Timur
                 </div>
               </div>
 
-              <div class="sm:col-span-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] p-4 text-center sm:text-left">
-                <div class="text-xs font-semibold text-[#0E7490] dark:text-teal-300 mb-1">
+              <div class="sm:col-span-3 rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] p-4 text-center sm:text-left">
+                <div class="text-xs font-semibold text-[#0F5A9E] dark:text-[#C9DE5D] mb-1">
                   Telepon Kantor
                 </div>
-                <a id="profile-telepon" href="tel:03808479044" class="text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-[#0E7490] dark:hover:text-amber-400 whitespace-nowrap">
+                <a id="profile-telepon" href="tel:03808479044" class="text-sm font-bold text-[#083169] dark:text-slate-100 hover:text-[#1669B9] dark:hover:text-[#C9DE5D] whitespace-nowrap">
                   (0380) 8479044
                 </a>
               </div>
 
-              <div class="sm:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] p-4 text-center sm:text-left">
-                <div class="text-xs font-semibold text-[#0E7490] dark:text-teal-300 mb-1">
+              <div class="sm:col-span-5 rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] p-4 text-center sm:text-left">
+                <div class="text-xs font-semibold text-[#0F5A9E] dark:text-[#C9DE5D] mb-1">
                   Email Resmi
                 </div>
-                <a id="profile-email" href="mailto:sppmhkp.kupang@kkp.go.id" class="text-xs xl:text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-[#0E7490] dark:hover:text-amber-400 break-words sm:whitespace-nowrap">
+                <a id="profile-email" href="mailto:sppmhkp.kupang@kkp.go.id" class="text-xs xl:text-sm font-bold text-[#083169] dark:text-slate-100 hover:text-[#1669B9] dark:hover:text-[#C9DE5D] break-words sm:whitespace-nowrap">
                   sppmhkp.kupang@kkp.go.id
                 </a>
               </div>
@@ -346,7 +355,7 @@
                 href="https://siapmutu.kkp.go.id/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0B2C5F] hover:bg-[#0E7490] text-white text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
+                class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0F5A9E] hover:bg-[#1669B9] text-white text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D]"
               >
                 <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
                 <span>Layanan SIAPMUTU</span>
@@ -356,9 +365,9 @@
                 href="https://ppid.kkp.go.id/upt/stasiun-ppmhkp-kupang/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F1D32] hover:border-[#0E7490] text-slate-800 dark:text-slate-100 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
+                class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#0B2547] hover:border-[#0F5A9E] dark:hover:border-[#C9DE5D] text-[#083169] dark:text-slate-100 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D]"
               >
-                <i data-lucide="info" class="w-4 h-4 text-[#0E7490] dark:text-teal-300" aria-hidden="true"></i>
+                <i data-lucide="info" class="w-4 h-4 text-[#0F5A9E] dark:text-[#C9DE5D]" aria-hidden="true"></i>
                 <span>Informasi Publik</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
               </a>
@@ -366,9 +375,9 @@
                 href="https://kkp.go.id/unit-kerja/bppmhkp/upt/stasiun-ppmhkp-kupang.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F1D32] hover:border-[#0E7490] text-slate-800 dark:text-slate-100 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
+                class="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#0B2547] hover:border-[#0F5A9E] dark:hover:border-[#C9DE5D] text-[#083169] dark:text-slate-100 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D]"
               >
-                <i data-lucide="globe" class="w-4 h-4 text-[#0E7490] dark:text-teal-300" aria-hidden="true"></i>
+                <i data-lucide="globe" class="w-4 h-4 text-[#0F5A9E] dark:text-[#C9DE5D]" aria-hidden="true"></i>
                 <span>Profil di KKP.go.id</span>
               </a>
             </div>
@@ -377,177 +386,121 @@
       </div>
     </section>
 
-    <!-- SECTION 3: Portal Aplikasi Pegawai (Tool Wheel + Search/Filter Workspace) -->
+    <!-- SECTION 3: Portal Aplikasi Pegawai (Clean Marquee Scroller) -->
     <section
       id="portal-aplikasi"
-      class="py-16 md:py-20 border-b border-slate-200/80 dark:border-slate-800/80"
+      class="py-16 md:py-20 border-b border-[#D3E0EE]/90 dark:border-[#1B3D6B]/80"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-block">
-        <div class="max-w-[65ch] mb-8">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B2C5F] dark:text-slate-50 tracking-tight mb-3">
+        <!-- Centered Clean Header -->
+        <div class="max-w-[60ch] mx-auto text-center mb-8 space-y-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#083169] dark:text-slate-50 tracking-tight">
             Portal Aplikasi Pegawai
           </h2>
-          <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Satu pintu untuk mengakses enam sistem kerja operasional internal SPPMHKP Kupang. Cari nama sistem atau saring berdasarkan kategori kerja.
+          <div class="flex items-center justify-center gap-1.5" aria-hidden="true">
+            <span class="h-1 w-10 rounded-full bg-[#0F5A9E] dark:bg-[#C9DE5D]"></span>
+            <span class="h-1 w-4 rounded-full bg-[#D8DF5A] dark:bg-[#1669B9]"></span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Satu pintu untuk mengakses enam sistem kerja operasional internal SPPMHKP Kupang.
           </p>
         </div>
 
-        <!-- Search & Filter Toolbar -->
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F1D32] p-4 sm:p-5 mb-6">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div class="w-full lg:max-w-md space-y-1.5">
-              <label for="app-search" class="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                Cari Aplikasi Internal
-              </label>
-              <div class="relative">
-                <i
-                  data-lucide="search"
-                  class="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                  aria-hidden="true"
-                ></i>
-                <input
-                  id="app-search"
-                  type="search"
-                  placeholder="Ketik kata kunci, misal: lembur, kgb, arsip..."
-                  autocomplete="off"
-                  class="w-full pl-10 pr-16 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#091322] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D97706] focus:border-transparent"
-                />
-                <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-                  <button
-                    id="clear-search"
-                    type="button"
-                    aria-label="Hapus pencarian"
-                    class="hidden cursor-pointer p-1 rounded text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"
-                  >
-                    <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
-                  </button>
-                  <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono text-slate-500 dark:text-slate-400 border border-slate-300 dark:border-slate-700 rounded">
-                    /
-                  </kbd>
-                </div>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <span class="block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                Kategori
-              </span>
-              <div id="category-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori aplikasi">
-              </div>
+        <!-- Compact Search & Category Filter Bar -->
+        <div class="max-w-4xl mx-auto mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <label for="app-search" class="sr-only">Cari Aplikasi Internal</label>
+            <i
+              data-lucide="search"
+              class="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              aria-hidden="true"
+            ></i>
+            <input
+              id="app-search"
+              type="search"
+              placeholder="Cari nama sistem, misal: lembur, kgb, arsip..."
+              autocomplete="off"
+              class="w-full pl-10 pr-14 py-2.5 rounded-lg border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#0B2547] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C9DE5D] focus:border-transparent"
+            />
+            <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+              <button
+                id="clear-search"
+                type="button"
+                aria-label="Hapus pencarian"
+                class="hidden cursor-pointer p-1 rounded text-slate-500 hover:text-[#083169] dark:text-slate-400 dark:hover:text-slate-100"
+              >
+                <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono text-slate-500 dark:text-slate-400 border border-[#D3E0EE] dark:border-[#1B3D6B] rounded">
+                /
+              </kbd>
             </div>
           </div>
 
-          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-400">
-            <span id="apps-count" aria-live="polite">Memuat daftar sistem internal...</span>
-            <span>Semua tautan dibuka pada tab baru</span>
+          <div id="category-filters" class="flex flex-wrap items-center justify-center md:justify-end gap-2" role="group" aria-label="Filter kategori aplikasi">
           </div>
         </div>
 
-        <!-- Tool Wheel Interactive Showcase + Single Active Detail Panel (Zero Redundancy) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Left: 360-Degree Orbital Tool Wheel Canvas -->
-          <div class="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#091322] flex flex-col overflow-hidden">
-            <div
-              id="tool-wheel-stage"
-              class="relative w-full flex-1 min-h-[400px] sm:min-h-[460px] focus-visible:outline-none"
-            >
-              <!-- Canvas rendered by assets/js/tool-wheel.js -->
-            </div>
-
-            <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F1D32] flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2">
-                <button
-                  id="wheel-prev-btn"
-                  type="button"
-                  aria-label="Putar ke aplikasi sebelumnya"
-                  class="btn-tactile cursor-pointer w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#091322] hover:border-[#0B2C5F] dark:hover:border-amber-400 text-slate-700 dark:text-slate-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
-                >
-                  <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
-                </button>
-                <button
-                  id="wheel-next-btn"
-                  type="button"
-                  aria-label="Putar ke aplikasi berikutnya"
-                  class="btn-tactile cursor-pointer w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#091322] hover:border-[#0B2C5F] dark:hover:border-amber-400 text-slate-700 dark:text-slate-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
-                >
-                  <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
-                </button>
-                <button
-                  id="wheel-autoplay-btn"
-                  type="button"
-                  aria-pressed="true"
-                  class="btn-tactile cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#091322] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0E7490] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706]"
-                >
-                  <i data-lucide="pause" class="w-3.5 h-3.5" aria-hidden="true"></i>
-                  <span>Jeda Putar</span>
-                </button>
-              </div>
-              <span class="text-xs text-slate-500 dark:text-slate-400">
-                Klik ikon pada roda untuk membuka sistem
-              </span>
-            </div>
+        <!-- Clean Marquee Viewport (default "Semua" view) -->
+        <div id="apps-marquee-wrap" class="marquee-mask w-full overflow-hidden py-2">
+          <div
+            id="apps-marquee-track"
+            class="marquee-track"
+            style="--marquee-duration: 36s;"
+          >
+            <!-- Populated dynamically by assets/js/app.js -->
           </div>
+        </div>
 
-          <!-- Right: Single Active Detail Panel (+ Contextual Filter Results) -->
-          <div class="lg:col-span-5 flex flex-col justify-center gap-4">
-            <div
-              id="app-spotlight"
-              class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F1D32] p-6 shadow-sm flex flex-col justify-between h-full"
-            >
-              <div class="text-sm text-slate-500 dark:text-slate-400">Memuat informasi sistem...</div>
-            </div>
+        <!-- Focused Grid View (shown only when user filters category or searches) -->
+        <div
+          id="apps-filtered-grid"
+          class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-2"
+        >
+        </div>
 
-            <!-- Contextual Search/Filter Matches (only visible when filtering/searching) -->
-            <div
-              id="apps-filter-matches"
-              class="hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F1D32] p-4 space-y-2"
-            >
-            </div>
-
-            <!-- Empty Filter State -->
-            <div
-              id="apps-empty"
-              class="hidden rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F1D32] p-8 text-center"
-            >
-              <div class="w-11 h-11 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mx-auto mb-3 flex items-center justify-center">
-                <i data-lucide="search-x" class="w-5 h-5" aria-hidden="true"></i>
-              </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-slate-100 mb-1">
-                Aplikasi tidak ditemukan
-              </h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">
-                Tidak ada sistem internal yang cocok dengan kata kunci atau kategori yang dipilih.
-              </p>
-              <button
-                id="reset-apps-filter"
-                type="button"
-                class="btn-tactile cursor-pointer px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#F59E0B] text-[#091322] text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C5F]"
-              >
-                Reset Pencarian
-              </button>
-            </div>
-
-            <!-- Error State -->
-            <div
-              id="apps-error"
-              class="hidden rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-6 text-center"
-              role="alert"
-            >
-              <h3 class="text-base font-bold text-red-900 dark:text-red-200 mb-1">
-                Gagal memuat daftar aplikasi
-              </h3>
-              <p class="text-sm text-red-700 dark:text-red-300 mb-4">
-                Pastikan file <code class="font-mono">data/apps.json</code> tersedia dan halaman diakses melalui server web.
-              </p>
-              <button
-                id="retry-apps-load"
-                type="button"
-                class="btn-tactile cursor-pointer px-4 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-              >
-                Coba Muat Ulang
-              </button>
-            </div>
+        <!-- Empty Filter State -->
+        <div
+          id="apps-empty"
+          class="hidden max-w-md mx-auto rounded-xl border border-dashed border-[#BFD7F2] dark:border-[#1B3D6B] bg-white dark:bg-[#0B2547] p-8 text-center"
+        >
+          <div class="w-11 h-11 rounded-lg bg-[#EDF4FC] dark:bg-[#071B36] text-[#0F5A9E] dark:text-[#C9DE5D] mx-auto mb-3 flex items-center justify-center">
+            <i data-lucide="search-x" class="w-5 h-5" aria-hidden="true"></i>
           </div>
+          <h3 class="text-base font-bold text-[#083169] dark:text-slate-100 mb-1">
+            Aplikasi tidak ditemukan
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">
+            Tidak ada sistem internal yang cocok dengan kata kunci atau kategori yang dipilih.
+          </p>
+          <button
+            id="reset-apps-filter"
+            type="button"
+            class="btn-tactile cursor-pointer px-4 py-2 rounded-lg bg-[#D8DF5A] hover:bg-[#C9DE5D] text-[#083169] text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5A9E]"
+          >
+            Reset Pencarian
+          </button>
+        </div>
+
+        <!-- Error State -->
+        <div
+          id="apps-error"
+          class="hidden max-w-lg mx-auto rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-6 text-center"
+          role="alert"
+        >
+          <h3 class="text-base font-bold text-red-900 dark:text-red-200 mb-1">
+            Gagal memuat daftar aplikasi
+          </h3>
+          <p class="text-sm text-red-700 dark:text-red-300 mb-4">
+            Pastikan file <code class="font-mono">data/apps.json</code> tersedia dan halaman diakses melalui server web.
+          </p>
+          <button
+            id="retry-apps-load"
+            type="button"
+            class="btn-tactile cursor-pointer px-4 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+          >
+            Coba Muat Ulang
+          </button>
         </div>
       </div>
     </section>
@@ -555,14 +508,14 @@
     <!-- SECTION 4: Peta Interaktif Sebaran KNMP NTT (Geospatial Workspace, Eyebrow #2) -->
     <section
       id="peta-knmp"
-      class="py-16 md:py-20 bg-white dark:bg-[#0C182B]"
+      class="py-16 md:py-20 bg-white dark:bg-[#0A203E]"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-block">
         <div class="max-w-[65ch] mb-8">
-          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#0E7490] dark:text-teal-300 mb-2">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#0F5A9E] dark:text-[#C9DE5D] mb-2">
             PEMETAAN GEOSPASIAL NTT
           </p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B2C5F] dark:text-slate-50 tracking-tight mb-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#083169] dark:text-slate-50 tracking-tight mb-3">
             Peta Sebaran Kampung Nelayan Merah Putih (KNMP)
           </h2>
           <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -572,21 +525,21 @@
 
         <!-- Status Summary Strip -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] p-4">
+          <div class="rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] p-4">
             <div class="text-xs font-semibold text-slate-600 dark:text-slate-400">Total Titik KNMP NTT</div>
-            <div id="stat-knmp-total" class="text-2xl font-extrabold font-mono text-[#0B2C5F] dark:text-slate-100 mt-1">-</div>
+            <div id="stat-knmp-total" class="text-2xl font-extrabold font-mono text-[#083169] dark:text-slate-100 mt-1">-</div>
           </div>
-          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] p-4">
-            <div class="text-xs font-semibold text-[#0E7490] dark:text-teal-300">Kabupaten / Kota NTT</div>
-            <div id="stat-knmp-kabupaten" class="text-2xl font-extrabold font-mono text-[#0E7490] dark:text-teal-300 mt-1">-</div>
+          <div class="rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] p-4">
+            <div class="text-xs font-semibold text-[#0F5A9E] dark:text-[#BAE0FF]">Kabupaten / Kota NTT</div>
+            <div id="stat-knmp-kabupaten" class="text-2xl font-extrabold font-mono text-[#0F5A9E] dark:text-[#7EC4FF] mt-1">-</div>
           </div>
-          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] p-4">
-            <div class="text-xs font-semibold text-amber-800 dark:text-amber-300">Titik Terpetakan Presisi</div>
-            <div id="stat-knmp-osm" class="text-2xl font-extrabold font-mono text-[#D97706] dark:text-amber-400 mt-1">-</div>
+          <div class="rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] p-4">
+            <div class="text-xs font-semibold text-[#4A6818] dark:text-[#C9DE5D]">Titik Terpetakan Presisi</div>
+            <div id="stat-knmp-osm" class="text-2xl font-extrabold font-mono text-[#5B7E14] dark:text-[#DBDF6E] mt-1">-</div>
           </div>
-          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] p-4">
+          <div class="rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] p-4">
             <div class="text-xs font-semibold text-slate-600 dark:text-slate-400">Sinkronisasi Terakhir</div>
-            <div id="stat-knmp-sync" class="text-sm font-bold text-slate-800 dark:text-slate-100 mt-2">-</div>
+            <div id="stat-knmp-sync" class="text-sm font-bold text-[#083169] dark:text-slate-100 mt-2">-</div>
           </div>
         </div>
 
@@ -611,9 +564,9 @@
         <!-- Map Workspace: Sidebar + Leaflet Map -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <!-- Left Sidebar: Filters + Coastal Preview + Location List -->
-          <aside class="lg:col-span-4 flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F1D32] overflow-hidden">
-            <div class="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
-              <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+          <aside class="lg:col-span-4 flex flex-col rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-[#F6F9FC] dark:bg-[#0B2547] overflow-hidden">
+            <div class="p-4 border-b border-[#D3E0EE] dark:border-[#1B3D6B] space-y-3">
+              <div class="rounded-xl overflow-hidden border border-[#D3E0EE] dark:border-[#1B3D6B]">
                 <img
                   src="assets/img/knmp-ntt.webp"
                   alt="Kawasan pesisir Kampung Nelayan di Nusa Tenggara Timur"
@@ -625,7 +578,7 @@
               </div>
 
               <div class="space-y-1.5">
-                <label for="knmp-search" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                <label for="knmp-search" class="block text-xs font-bold text-[#083169] dark:text-slate-300">
                   Cari Kampung / Kabupaten
                 </label>
                 <input
@@ -633,29 +586,29 @@
                   type="search"
                   placeholder="Misal: Sulamu, Oeba, Alor..."
                   autocomplete="off"
-                  class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#091322] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+                  class="w-full px-3 py-2 rounded-lg border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#071B36] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#C9DE5D]"
                 />
               </div>
 
               <div class="space-y-1.5">
-                <label for="knmp-kabupaten-filter" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                <label for="knmp-kabupaten-filter" class="block text-xs font-bold text-[#083169] dark:text-slate-300">
                   Filter Kabupaten / Kota
                 </label>
                 <select
                   id="knmp-kabupaten-filter"
-                  class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#091322] text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+                  class="w-full px-3 py-2 rounded-lg border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#071B36] text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C9DE5D]"
                 >
                   <option value="Semua">Semua Kabupaten / Kota</option>
                 </select>
               </div>
 
               <div class="space-y-1.5">
-                <label for="knmp-status-filter" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                <label for="knmp-status-filter" class="block text-xs font-bold text-[#083169] dark:text-slate-300">
                   Filter Status Lokasi
                 </label>
                 <select
                   id="knmp-status-filter"
-                  class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#091322] text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#D97706]"
+                  class="w-full px-3 py-2 rounded-lg border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#071B36] text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#C9DE5D]"
                 >
                   <option value="Semua">Semua Status</option>
                 </select>
@@ -669,15 +622,15 @@
                   <button
                     id="knmp-focus-office"
                     type="button"
-                    class="cursor-pointer text-xs font-semibold text-[#0B2C5F] dark:text-teal-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded"
+                    class="cursor-pointer text-xs font-semibold text-[#083169] dark:text-[#BAE0FF] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] rounded"
                   >
                     Kantor UPT
                   </button>
-                  <span class="text-slate-300 dark:text-slate-700" aria-hidden="true">|</span>
+                  <span class="text-slate-300 dark:text-[#1B3D6B]" aria-hidden="true">|</span>
                   <button
                     id="knmp-reset-view"
                     type="button"
-                    class="cursor-pointer text-xs font-semibold text-[#0E7490] dark:text-amber-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] rounded"
+                    class="cursor-pointer text-xs font-semibold text-[#0F5A9E] dark:text-[#C9DE5D] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] rounded"
                   >
                     Reset Peta NTT
                   </button>
@@ -698,7 +651,7 @@
 
           <!-- Right Interactive Leaflet Map -->
           <div class="lg:col-span-8 flex flex-col">
-            <div class="relative flex-1 min-h-[440px] lg:min-h-[640px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="relative flex-1 min-h-[440px] lg:min-h-[640px] rounded-xl overflow-hidden border border-[#D3E0EE] dark:border-[#1B3D6B] shadow-sm">
               <div id="knmp-map" class="w-full h-full min-h-[440px] lg:min-h-[640px]" aria-label="Peta Interaktif Sebaran KNMP Provinsi NTT"></div>
             </div>
 
@@ -706,15 +659,15 @@
             <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
               <div class="flex flex-wrap items-center gap-4">
                 <span class="inline-flex items-center gap-1.5 font-medium">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#0B2C5F] ring-2 ring-[#D97706]" aria-hidden="true"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#083169] ring-2 ring-[#C9DE5D]" aria-hidden="true"></span>
                   Kantor SPPMHKP Kupang
                 </span>
                 <span class="inline-flex items-center gap-1.5 font-medium">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#0E7490]" aria-hidden="true"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#0F5A9E]" aria-hidden="true"></span>
                   Titik KNMP NTT
                 </span>
                 <span class="inline-flex items-center gap-1.5 font-medium">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#D97706]" aria-hidden="true"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#9DB816]" aria-hidden="true"></span>
                   Pembangunan
                 </span>
               </div>
@@ -729,12 +682,12 @@
   <!-- SECTION 5: Kontak & Footer -->
   <footer
     id="kontak"
-    class="bg-[#0B2C5F] dark:bg-[#060E1A] text-slate-100 border-t border-[#153D7A] dark:border-slate-800"
+    class="bg-gradient-to-br from-[#1669B9] via-[#0F5A9E] to-[#0D4A8B] dark:from-[#06152B] dark:via-[#06152B] dark:to-[#040E1F] text-slate-100 border-t border-[#1C74C8] dark:border-[#1B3D6B]"
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/20">
         <div class="md:col-span-5 space-y-4">
-          <div class="inline-flex items-center gap-3 px-3 py-2 rounded-xl bg-white/95">
+          <div class="inline-flex items-center gap-3 px-3 py-2 rounded-xl bg-white/95 shadow-sm">
             <img
               src="assets/img/logo-kkp.webp"
               alt="Logo Resmi KKP"
@@ -756,42 +709,42 @@
             <div class="text-base font-extrabold tracking-tight text-white">
               Stasiun PPMHKP Kupang
             </div>
-            <div class="text-xs text-teal-200 font-medium">
+            <div class="text-xs text-[#DBDF6E] font-semibold">
               BPPMHKP - Kementerian Kelautan dan Perikanan
             </div>
           </div>
-          <p class="text-sm text-slate-200 leading-relaxed max-w-[46ch]">
+          <p class="text-sm text-[#EAF2FB] leading-relaxed max-w-[46ch]">
             Penjaminan mutu dan keamanan hasil kelautan dan perikanan di wilayah Provinsi Nusa Tenggara Timur.
           </p>
         </div>
 
         <div class="md:col-span-4 space-y-2.5">
-          <h2 class="text-sm font-bold text-amber-300">Kontak Resmi Kantor</h2>
-          <ul class="space-y-2 text-sm text-slate-200">
+          <h2 class="text-sm font-bold text-[#DBDF6E]">Kontak Resmi Kantor</h2>
+          <ul class="space-y-2 text-sm text-[#EAF2FB]">
             <li class="flex items-start gap-2.5">
-              <i data-lucide="map-pin" class="w-4 h-4 text-teal-300 shrink-0 mt-0.5" aria-hidden="true"></i>
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#DBDF6E] shrink-0 mt-0.5" aria-hidden="true"></i>
               <span id="footer-alamat">Jl. Ade Irma No. 06 Walikota, Kec. Kelapa Lima, Kota Kupang, Provinsi NTT</span>
             </li>
             <li class="flex items-center gap-2.5">
-              <i data-lucide="phone" class="w-4 h-4 text-teal-300 shrink-0" aria-hidden="true"></i>
-              <a id="footer-telepon" href="tel:03808479044" class="hover:text-amber-300 transition-colors">(0380) 8479044</a>
+              <i data-lucide="phone" class="w-4 h-4 text-[#DBDF6E] shrink-0" aria-hidden="true"></i>
+              <a id="footer-telepon" href="tel:03808479044" class="hover:text-[#DBDF6E] transition-colors">(0380) 8479044</a>
             </li>
             <li class="flex items-center gap-2.5">
-              <i data-lucide="mail" class="w-4 h-4 text-teal-300 shrink-0" aria-hidden="true"></i>
-              <a id="footer-email" href="mailto:sppmhkp.kupang@kkp.go.id" class="hover:text-amber-300 transition-colors break-all">sppmhkp.kupang@kkp.go.id</a>
+              <i data-lucide="mail" class="w-4 h-4 text-[#DBDF6E] shrink-0" aria-hidden="true"></i>
+              <a id="footer-email" href="mailto:sppmhkp.kupang@kkp.go.id" class="hover:text-[#DBDF6E] transition-colors break-all">sppmhkp.kupang@kkp.go.id</a>
             </li>
           </ul>
         </div>
 
         <div class="md:col-span-3 space-y-2.5">
-          <h2 class="text-sm font-bold text-amber-300">Tautan Resmi KKP</h2>
-          <ul class="space-y-2 text-sm text-slate-200">
+          <h2 class="text-sm font-bold text-[#DBDF6E]">Tautan Resmi KKP</h2>
+          <ul class="space-y-2 text-sm text-[#EAF2FB]">
             <li>
               <a
                 href="https://kkp.go.id"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors"
+                class="inline-flex items-center gap-1.5 hover:text-[#DBDF6E] transition-colors"
               >
                 <span>Portal Resmi KKP</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
@@ -802,7 +755,7 @@
                 href="https://kkp.go.id/unit-kerja/bppmhkp/upt/stasiun-ppmhkp-kupang.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors"
+                class="inline-flex items-center gap-1.5 hover:text-[#DBDF6E] transition-colors"
               >
                 <span>Profil UPT Kupang</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
@@ -813,7 +766,7 @@
                 href="https://siapmutu.kkp.go.id/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors"
+                class="inline-flex items-center gap-1.5 hover:text-[#DBDF6E] transition-colors"
               >
                 <span>SIAPMUTU BPPMHKP</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
@@ -824,7 +777,7 @@
                 href="https://ppid.kkp.go.id/upt/stasiun-ppmhkp-kupang/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors"
+                class="inline-flex items-center gap-1.5 hover:text-[#DBDF6E] transition-colors"
               >
                 <span>Informasi Publik PPID</span>
                 <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
@@ -834,7 +787,7 @@
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-300">
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#D5E7FC]">
         <p>&copy; 2026 Stasiun PPMHKP Kupang - BPPMHKP KKP</p>
         <p>Portal Statis Terpadu - Provinsi Nusa Tenggara Timur</p>
       </div>
@@ -852,7 +805,6 @@
   ></script>
 
   <!-- Application Scripts -->
-  <script src="assets/js/tool-wheel.js" defer></script>
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/map.js" defer></script>
 </body>

@@ -1,5 +1,5 @@
 /**
- * Portal Terpadu SPPMHKP Kupang - App Launcher (Tool Wheel + Search/Filter),
+ * Portal Terpadu SPPMHKP Kupang - Clean Marquee App Scroller, Search/Filter,
  * Official Profile Sync, Theme Toggle, Navigation, and Reveal Animations.
  */
 
@@ -9,16 +9,12 @@
   const PHP_SYNC_URL = "api/sync-kkp.php?target=check";
 
   const elements = {
-    wheelCanvasWrap: document.getElementById("tool-wheel-stage"),
-    wheelPrevBtn: document.getElementById("wheel-prev-btn"),
-    wheelNextBtn: document.getElementById("wheel-next-btn"),
-    wheelAutoplayBtn: document.getElementById("wheel-autoplay-btn"),
-    spotlightCard: document.getElementById("app-spotlight"),
-    filterMatchesBox: document.getElementById("apps-filter-matches"),
+    marqueeWrap: document.getElementById("apps-marquee-wrap"),
+    marqueeTrack: document.getElementById("apps-marquee-track"),
+    filteredGrid: document.getElementById("apps-filtered-grid"),
     searchInput: document.getElementById("app-search"),
     clearSearchBtn: document.getElementById("clear-search"),
     filterContainer: document.getElementById("category-filters"),
-    resultCount: document.getElementById("apps-count"),
     emptyState: document.getElementById("apps-empty"),
     resetEmptyBtn: document.getElementById("reset-apps-filter"),
     errorState: document.getElementById("apps-error"),
@@ -45,32 +41,11 @@
   let allApps = [];
   let activeCategory = "Semua";
   let searchQuery = "";
-  let activeAppIndex = 0;
-  let toolWheel = null;
 
-  // Solid 24x24 SVG paths (even-odd) matching each internal app icon for ToolWheel canvas
-  const WHEEL_ICON_PATHS = {
-    "clipboard-check":
-      "M9 2h6a2 2 0 0 1 2 2h2.5A1.5 1.5 0 0 1 21 5.5v15A1.5 1.5 0 0 1 19.5 22h-15A1.5 1.5 0 0 1 3 20.5v-15A1.5 1.5 0 0 1 4.5 4H7a2 2 0 0 1 2-2Zm0 2v1.5h6V4H9Zm7.2 7.3-4.9 4.9-2.8-2.8-1.4 1.4 4.2 4.2 6.3-6.3-1.4-1.4Z",
-    "bar-chart-3":
-      "M4 3h2v16h15v2H4V3Zm4 10h2.5v4H8v-4Zm4.5-4H15v8h-2.5V9Zm4.5-4h2.5v12H17V5Z",
-    "clock":
-      "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.4l3.8 2.2-1 1.7-4.8-2.8V7h2Z",
-    "file-text":
-      "M6 2.5h8.2l5.3 5.3V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Zm7.4 1.9v4.5h4.5ZM8 12.2V14h8v-1.8Zm0 3.9v1.8h5.6v-1.8Z",
-    "trending-up":
-      "M14.5 5h6.5v6.5h-2V8.4l-5.6 5.6-3.8-3.8L4.4 15.4 3 14l6.6-6.6 3.8 3.8 4.2-4.2h-3.1V5Z",
-    "archive":
-      "M3 4h18v4H3V4Zm1.5 5.5h15V20a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1V9.5Zm4.5 3v2h6v-2H9Z",
-  };
-
-  const CATEGORY_BADGE_MAP = {
-    "Kepegawaian":
-      "bg-sky-50 text-[#0B2C5F] border-sky-200 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800",
-    "Persuratan":
-      "bg-teal-50 text-[#0E7490] border-teal-200 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800",
-    "Analisis & Data":
-      "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800",
+  const HOVER_GRADIENTS = {
+    "Kepegawaian": { from: "#1669B9", via: "#0F5A9E", to: "#083169" },
+    "Persuratan": { from: "#1D78CE", via: "#0D4A8B", to: "#072A5E" },
+    "Analisis & Data": { from: "#0F5A9E", via: "#0B4684", to: "#083169" },
   };
 
   function escapeHtml(text) {
@@ -83,28 +58,6 @@
     if (window.lucide && typeof window.lucide.createIcons === "function") {
       window.lucide.createIcons();
     }
-  }
-
-  function getWheelColors(isDark) {
-    return isDark
-      ? {
-          background: "#091322",
-          surface: "#0F1D32",
-          color: "#F1F5F9",
-          mutedColor: "#94A3B8",
-          accent: "#38BDF8",
-          signal: "#F59E0B",
-          lineColor: "#1E3557",
-        }
-      : {
-          background: "#F8FAFC",
-          surface: "#FFFFFF",
-          color: "#0B2C5F",
-          mutedColor: "#475569",
-          accent: "#0B2C5F",
-          signal: "#D97706",
-          lineColor: "#CBD5E1",
-        };
   }
 
   function applyProfileData(profile) {
@@ -201,86 +154,6 @@
     } catch (_) {}
   }
 
-  function getFilteredAppsWithIndex() {
-    const normalizedQuery = searchQuery.trim().toLowerCase();
-    return allApps
-      .map((app, index) => ({ app, index }))
-      .filter(({ app }) => {
-        const matchesCategory =
-          activeCategory === "Semua" || app.kategori === activeCategory;
-        const matchesSearch =
-          !normalizedQuery ||
-          app.nama.toLowerCase().includes(normalizedQuery) ||
-          app.deskripsi.toLowerCase().includes(normalizedQuery) ||
-          app.kategori.toLowerCase().includes(normalizedQuery);
-        return matchesCategory && matchesSearch;
-      });
-  }
-
-  function renderSpotlight(app, index) {
-    if (!elements.spotlightCard || !app) return;
-    const badgeStyle =
-      CATEGORY_BADGE_MAP[app.kategori] ||
-      "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700";
-
-    const cleanHost = (() => {
-      try {
-        return new URL(app.url).hostname;
-      } catch (_) {
-        return "sites.google.com";
-      }
-    })();
-
-    elements.spotlightCard.innerHTML = `
-      <div class="space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <span class="inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded-md border ${badgeStyle}">
-            ${escapeHtml(app.kategori)}
-          </span>
-          <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
-            0${index + 1} / 0${allApps.length}
-          </span>
-        </div>
-
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-[#D97706]/15 text-[#B45309] dark:text-amber-400 flex items-center justify-center shrink-0">
-            <i data-lucide="${escapeHtml(app.icon || "app-window")}" class="w-6 h-6" aria-hidden="true"></i>
-          </div>
-          <div class="min-w-0">
-            <h3 class="text-xl sm:text-2xl font-extrabold text-[#0B2C5F] dark:text-slate-100 tracking-tight leading-snug">
-              ${escapeHtml(app.nama)}
-            </h3>
-            <p class="text-xs font-mono text-[#0E7490] dark:text-teal-300 mt-1">
-              ${escapeHtml(cleanHost)}
-            </p>
-          </div>
-        </div>
-
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-          ${escapeHtml(app.deskripsi)}
-        </p>
-      </div>
-
-      <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <a
-            href="${escapeHtml(app.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-tactile inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#D97706] hover:bg-[#F59E0B] text-[#091322] text-sm font-bold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2C5F] dark:focus-visible:ring-white"
-          >
-            <span>Buka Sistem</span>
-            <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
-          </a>
-          <span class="text-xs text-slate-500 dark:text-slate-400">
-            Atau klik langsung ikon di roda
-          </span>
-        </div>
-      </div>
-    `;
-    renderIcons();
-  }
-
   function renderCategoryFilters(apps) {
     if (!elements.filterContainer) return;
     const categories = ["Semua", ...new Set(apps.map((item) => item.kategori))];
@@ -289,15 +162,15 @@
       .map((category) => {
         const isActive = category === activeCategory;
         const activeClasses = isActive
-          ? "bg-[#0B2C5F] text-white border-[#0B2C5F] dark:bg-[#D97706] dark:text-[#091322] dark:border-[#D97706]"
-          : "bg-white text-slate-700 border-slate-200 hover:border-[#0E7490] hover:text-[#0B2C5F] dark:bg-[#0F1D32] dark:text-slate-200 dark:border-slate-700 dark:hover:border-teal-400";
+          ? "bg-[#0F5A9E] text-white border-[#0F5A9E] dark:bg-[#D8DF5A] dark:text-[#083169] dark:border-[#D8DF5A]"
+          : "bg-white text-[#083169] border-[#D3E0EE] hover:border-[#0F5A9E] dark:bg-[#0B2547] dark:text-slate-200 dark:border-[#1B3D6B] dark:hover:border-[#C9DE5D]";
 
         return `
           <button
             type="button"
             data-category="${escapeHtml(category)}"
             aria-pressed="${isActive ? "true" : "false"}"
-            class="btn-tactile cursor-pointer px-4 py-2 text-sm font-semibold rounded-lg border whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] ${activeClasses}"
+            class="btn-tactile cursor-pointer px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] ${activeClasses}"
           >
             ${escapeHtml(category)}
           </button>
@@ -306,121 +179,97 @@
       .join("");
   }
 
-  function renderApps(syncWheelToMatch = false) {
-    const normalizedQuery = searchQuery.trim().toLowerCase();
-    const filtered = getFilteredAppsWithIndex();
-    const hasActiveFilter = activeCategory !== "Semua" || normalizedQuery.length > 0;
+  function shortSubtitle(app) {
+    const map = {
+      skp: "Otomatisasi & Inspeksi SKP",
+      analisis: "Pemantauan Data & Capaian Mutu",
+      sosl: "Otomasi Bukti Kerja Lembur",
+      "surat-tugas": "Pengajuan Surat Tugas Dinas",
+      ekgb: "Otomasi Kenaikan Gaji Berkala",
+      siarsip: "Arsip Digital Persuratan Stasiun",
+    };
+    return map[app.id] || app.kategori;
+  }
 
-    if (elements.resultCount) {
-      elements.resultCount.textContent = `Menampilkan ${filtered.length} dari ${allApps.length} sistem internal`;
-    }
+  function buildMarqueeTile(app, isClone = false, tileClass = "w-72 sm:w-[344px]") {
+    const grad = HOVER_GRADIENTS[app.kategori] || HOVER_GRADIENTS["Kepegawaian"];
+
+    return `
+      <a
+        href="${escapeHtml(app.url)}"
+        target="_blank"
+        rel="noopener noreferrer"
+        ${isClone ? 'data-marquee-clone="true" aria-hidden="true" tabindex="-1"' : ""}
+        class="group relative ${tileClass} shrink-0 rounded-xl border border-[#D3E0EE] dark:border-[#1B3D6B] bg-white dark:bg-[#0B2547] px-5 py-4 flex items-center gap-4 shadow-[0_2px_12px_-4px_rgba(8,49,105,0.08)] overflow-hidden transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D]"
+      >
+        <!-- Gradient background revealed on hover (MarqueeLogoScroller) -->
+        <div
+          aria-hidden="true"
+          style="background-image: linear-gradient(135deg, ${grad.from}, ${grad.via}, ${grad.to});"
+          class="absolute inset-0 scale-150 opacity-0 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-100 pointer-events-none"
+        ></div>
+
+        <div class="relative z-10 w-12 h-12 rounded-xl bg-[#EAF2FB] dark:bg-[#103361] group-hover:bg-[#D8DF5A] text-[#0F5A9E] dark:text-[#C9DE5D] group-hover:text-[#083169] flex items-center justify-center shrink-0 transition-colors duration-300">
+          <i data-lucide="${escapeHtml(app.icon || "app-window")}" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+
+        <div class="relative z-10 min-w-0">
+          <h3 class="text-sm sm:text-base font-bold text-[#083169] dark:text-slate-100 group-hover:text-white tracking-tight truncate transition-colors">
+            ${escapeHtml(app.nama)}
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-300 group-hover:text-[#EAF2FB] truncate mt-0.5 transition-colors">
+            ${escapeHtml(shortSubtitle(app))}
+          </p>
+        </div>
+      </a>
+    `;
+  }
+
+  function renderApps() {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const isFiltered = activeCategory !== "Semua" || normalizedQuery.length > 0;
+
+    const filtered = allApps.filter((app) => {
+      const matchesCategory =
+        activeCategory === "Semua" || app.kategori === activeCategory;
+      const matchesSearch =
+        !normalizedQuery ||
+        app.nama.toLowerCase().includes(normalizedQuery) ||
+        app.deskripsi.toLowerCase().includes(normalizedQuery) ||
+        app.kategori.toLowerCase().includes(normalizedQuery);
+      return matchesCategory && matchesSearch;
+    });
 
     if (elements.clearSearchBtn) {
       elements.clearSearchBtn.classList.toggle("hidden", normalizedQuery.length === 0);
     }
 
-    if (toolWheel) {
-      const matchSet = hasActiveFilter ? new Set(filtered.map((item) => item.index)) : null;
-      toolWheel.setMatchedIndices(matchSet);
-      if (syncWheelToMatch && filtered.length > 0) {
-        const stillVisible = filtered.some((item) => item.index === activeAppIndex);
-        if (!stillVisible) {
-          toolWheel.goTo(filtered[0].index);
-        }
-      }
-    }
-
     if (filtered.length === 0) {
-      elements.spotlightCard?.classList.add("hidden");
-      elements.filterMatchesBox?.classList.add("hidden");
+      elements.marqueeWrap?.classList.add("hidden");
+      elements.filteredGrid?.classList.add("hidden");
       elements.emptyState?.classList.remove("hidden");
       renderIcons();
       return;
     }
 
     elements.emptyState?.classList.add("hidden");
-    elements.spotlightCard?.classList.remove("hidden");
 
-    // Show concise quick-switch pills ONLY when searching or filtering by category
-    if (elements.filterMatchesBox) {
-      if (hasActiveFilter) {
-        elements.filterMatchesBox.classList.remove("hidden");
-        elements.filterMatchesBox.innerHTML = `
-          <div class="text-xs font-bold text-slate-600 dark:text-slate-300">
-            Hasil Filter (${filtered.length} sistem):
-          </div>
-          <div class="flex flex-wrap gap-2">
-            ${filtered
-              .map(({ app, index }) => {
-                const isActive = index === activeAppIndex;
-                const cls = isActive
-                  ? "bg-[#0B2C5F] text-white border-[#0B2C5F] dark:bg-[#D97706] dark:text-[#091322] dark:border-[#D97706]"
-                  : "bg-[#F8FAFC] text-slate-700 border-slate-200 hover:border-[#0E7490] dark:bg-[#091322] dark:text-slate-200 dark:border-slate-700";
-                return `
-                  <button
-                    type="button"
-                    data-match-index="${index}"
-                    class="btn-tactile cursor-pointer px-3 py-1.5 rounded-lg border text-xs font-semibold ${cls}"
-                  >
-                    ${escapeHtml(app.nama)}
-                  </button>
-                `;
-              })
-              .join("")}
-          </div>
-        `;
-      } else {
-        elements.filterMatchesBox.classList.add("hidden");
-        elements.filterMatchesBox.innerHTML = "";
-      }
+    if (!isFiltered && elements.marqueeTrack && elements.marqueeWrap) {
+      elements.filteredGrid?.classList.add("hidden");
+      elements.marqueeWrap.classList.remove("hidden");
+
+      const firstPass = filtered.map((app) => buildMarqueeTile(app, false, "w-72 sm:w-[344px]")).join("");
+      const secondPass = filtered.map((app) => buildMarqueeTile(app, true, "w-72 sm:w-[344px]")).join("");
+      elements.marqueeTrack.innerHTML = firstPass + secondPass;
+    } else if (elements.filteredGrid) {
+      elements.marqueeWrap?.classList.add("hidden");
+      elements.filteredGrid.classList.remove("hidden");
+      elements.filteredGrid.innerHTML = filtered
+        .map((app) => buildMarqueeTile(app, false, "w-full"))
+        .join("");
     }
 
     renderIcons();
-  }
-
-  function initToolWheel(apps) {
-    if (!elements.wheelCanvasWrap || typeof window.ToolWheel !== "function") return;
-
-    const shortName = (nama) => {
-      if (nama.includes("SKP")) return "Inspeksi SKP";
-      if (nama.includes("Analisis")) return "Analisis";
-      if (nama.startsWith("SOSL")) return "SOSL Lembur";
-      if (nama.includes("Surat")) return "E-Surat Tugas";
-      if (nama.startsWith("E-KGB")) return "E-KGB";
-      if (nama.startsWith("SI-ARSIP")) return "SI-ARSIP";
-      return nama;
-    };
-
-    const wheelItems = apps.map((app) => ({
-      label: app.nama,
-      shortLabel: shortName(app.nama),
-      path: WHEEL_ICON_PATHS[app.icon] || WHEEL_ICON_PATHS["file-text"],
-    }));
-
-    const isDark = document.documentElement.classList.contains("dark");
-    toolWheel = new window.ToolWheel(elements.wheelCanvasWrap, {
-      items: wheelItems,
-      defaultActive: 0,
-      autoplay: true,
-      interval: 2.3,
-      pauseOnHover: true,
-      hubImageSrc: "assets/img/logo-kkp.webp",
-      colors: getWheelColors(isDark),
-      onActiveChange: (idx) => {
-        activeAppIndex = idx;
-        if (allApps[idx]) {
-          renderSpotlight(allApps[idx], idx);
-          renderApps(false);
-        }
-      },
-      // Clicking ANY icon on the wheel immediately navigates to its system URL in a new tab
-      onItemClick: (idx) => {
-        const app = allApps[idx];
-        if (app?.url) {
-          window.open(app.url, "_blank", "noopener,noreferrer");
-        }
-      },
-    });
   }
 
   async function loadApps() {
@@ -436,15 +285,12 @@
         throw new Error("Format data aplikasi tidak valid.");
       }
       allApps = data;
-      activeAppIndex = 0;
-      initToolWheel(allApps);
       renderCategoryFilters(allApps);
-      renderSpotlight(allApps[0], 0);
-      renderApps(false);
+      renderApps();
     } catch (error) {
       console.error("Gagal memuat data aplikasi:", error);
-      elements.spotlightCard?.classList.add("hidden");
-      elements.filterMatchesBox?.classList.add("hidden");
+      elements.marqueeWrap?.classList.add("hidden");
+      elements.filteredGrid?.classList.add("hidden");
       elements.emptyState?.classList.add("hidden");
       elements.errorState?.classList.remove("hidden");
       renderIcons();
@@ -458,7 +304,7 @@
       elements.searchInput.value = "";
     }
     renderCategoryFilters(allApps);
-    renderApps(true);
+    renderApps();
   }
 
   function setupAppEvents() {
@@ -467,12 +313,12 @@
       if (!button) return;
       activeCategory = button.dataset.category || "Semua";
       renderCategoryFilters(allApps);
-      renderApps(true);
+      renderApps();
     });
 
     elements.searchInput?.addEventListener("input", (event) => {
       searchQuery = event.target.value || "";
-      renderApps(true);
+      renderApps();
     });
 
     elements.clearSearchBtn?.addEventListener("click", () => {
@@ -481,36 +327,7 @@
         elements.searchInput.value = "";
         elements.searchInput.focus();
       }
-      renderApps(true);
-    });
-
-    // Clicking a contextual filter match rotates wheel & updates detail panel
-    elements.filterMatchesBox?.addEventListener("click", (event) => {
-      const btn = event.target.closest("button[data-match-index]");
-      if (!btn) return;
-      const idx = Number(btn.dataset.matchIndex);
-      if (!Number.isNaN(idx)) {
-        toolWheel?.goTo(idx);
-      }
-    });
-
-    elements.wheelPrevBtn?.addEventListener("click", () => {
-      toolWheel?.step(-1);
-    });
-
-    elements.wheelNextBtn?.addEventListener("click", () => {
-      toolWheel?.step(1);
-    });
-
-    elements.wheelAutoplayBtn?.addEventListener("click", () => {
-      if (!toolWheel) return;
-      toolWheel.autoplay = !toolWheel.autoplay;
-      const isAuto = toolWheel.autoplay;
-      elements.wheelAutoplayBtn.setAttribute("aria-pressed", isAuto ? "true" : "false");
-      elements.wheelAutoplayBtn.innerHTML = isAuto
-        ? `<i data-lucide="pause" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Jeda Putar</span>`
-        : `<i data-lucide="play" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Putar Otomatis</span>`;
-      renderIcons();
+      renderApps();
     });
 
     elements.resetEmptyBtn?.addEventListener("click", resetFilters);
@@ -526,11 +343,6 @@
         event.preventDefault();
         elements.searchInput?.focus();
       }
-    });
-
-    window.addEventListener("themechange", (event) => {
-      const isDark = !!event.detail?.isDark;
-      toolWheel?.setColors(getWheelColors(isDark));
     });
   }
 
@@ -614,8 +426,8 @@
             const id = `#${entry.target.id}`;
             navLinks.forEach((link) => {
               const active = link.getAttribute("href") === id;
-              link.classList.toggle("text-[#0B2C5F]", active);
-              link.classList.toggle("dark:text-amber-400", active);
+              link.classList.toggle("text-[#0F5A9E]", active);
+              link.classList.toggle("dark:text-[#C9DE5D]", active);
               link.classList.toggle("font-bold", active);
             });
           });

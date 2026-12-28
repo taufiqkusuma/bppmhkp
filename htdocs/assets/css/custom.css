@@ -3,19 +3,22 @@
    Shape Consistency Lock:
    - Cards, map container, photo frames: 12px (0.75rem / rounded-xl)
    - Buttons, inputs, filter controls: 8px (0.5rem / rounded-lg)
-   Color Tokens (Marine KKP Palette):
-   - Primary: #0B2C5F (Ocean Navy Blue)
-   - Secondary: #0E7490 (Marine Teal)
-   - Accent CTA: #D97706 (Amber Gold, paired with #091322 text for AA+ contrast)
+   Color Tokens (KKP Cobalt Blue & Lime Chartreuse Palette):
+   - Deep Navy Ink: #083169
+   - Primary Cobalt: #0F5A9E / #0D4A8B / #1669B9
+   - Locked Accent CTA: #D8DF5A / #C9DE5D (paired with #083169 text for 8.9:1 contrast)
    ========================================================================== */
 
 :root {
-  --kkp-navy: #0B2C5F;
-  --kkp-teal: #0E7490;
-  --kkp-amber: #D97706;
-  --kkp-amber-hover: #F59E0B;
-  --surface-light: #F8FAFC;
-  --surface-dark: #091322;
+  --kkp-navy: #083169;
+  --kkp-cobalt: #0F5A9E;
+  --kkp-cobalt-bright: #1669B9;
+  --kkp-cobalt-deep: #0D4A8B;
+  --kkp-lime: #D8DF5A;
+  --kkp-lime-hover: #C9DE5D;
+  --kkp-lime-text: #4A6818;
+  --surface-light: #F6F9FC;
+  --surface-dark: #071B36;
   --radius-card: 0.75rem;
   --radius-control: 0.5rem;
 }
@@ -49,10 +52,10 @@ body {
   transform: scale(0.98) translateY(1px);
 }
 
-/* Tinted elevation shadow (light mode uses navy tint, never pure black) */
+/* Tinted elevation shadow (light mode uses KKP cobalt tint, never pure black) */
 .card-surface {
-  box-shadow: 0 1px 2px rgba(11, 44, 95, 0.05),
-              0 8px 24px -12px rgba(11, 44, 95, 0.08);
+  box-shadow: 0 1px 2px rgba(8, 49, 105, 0.05),
+              0 8px 24px -12px rgba(15, 90, 158, 0.10);
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
               border-color 220ms ease,
               box-shadow 220ms ease;
@@ -60,18 +63,18 @@ body {
 
 .card-surface:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(11, 44, 95, 0.08),
-              0 16px 32px -12px rgba(14, 116, 144, 0.14);
+  box-shadow: 0 4px 12px rgba(8, 49, 105, 0.08),
+              0 16px 32px -12px rgba(22, 105, 185, 0.18);
 }
 
 .dark .card-surface {
-  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4),
-              0 10px 28px -14px rgba(2, 6, 23, 0.65);
+  box-shadow: 0 1px 2px rgba(2, 10, 24, 0.45),
+              0 10px 28px -14px rgba(2, 10, 24, 0.7);
 }
 
 .dark .card-surface:hover {
-  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.55),
-              0 18px 36px -12px rgba(14, 116, 144, 0.22);
+  box-shadow: 0 6px 18px rgba(2, 10, 24, 0.6),
+              0 18px 36px -12px rgba(201, 222, 93, 0.16);
 }
 
 /* Subtle IntersectionObserver section reveal */
@@ -140,7 +143,7 @@ body {
 }
 
 .knmp-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(100, 116, 139, 0.35);
+  background-color: rgba(15, 90, 158, 0.35);
   border-radius: 999px;
 }
 
@@ -152,7 +155,7 @@ body {
 
 .leaflet-popup-content-wrapper {
   border-radius: 0.75rem;
-  box-shadow: 0 12px 30px -8px rgba(11, 44, 95, 0.22);
+  box-shadow: 0 12px 30px -8px rgba(8, 49, 105, 0.24);
   padding: 0.25rem;
 }
 
@@ -164,22 +167,71 @@ body {
 
 .dark .leaflet-popup-content-wrapper,
 .dark .leaflet-popup-tip {
-  background-color: #0F1D32;
-  color: #F1F5F9;
-  border: 1px solid #1E3557;
+  background-color: #0B2547;
+  color: #F1F6FC;
+  border: 1px solid #1C4273;
 }
 
 .dark .leaflet-control-attribution {
-  background: rgba(9, 19, 34, 0.8) !important;
-  color: #94A3B8 !important;
+  background: rgba(7, 27, 54, 0.85) !important;
+  color: #9BB4D4 !important;
 }
 
 .dark .leaflet-control-attribution a {
-  color: #38BDF8 !important;
+  color: #C9DE5D !important;
 }
 
 /* Custom Leaflet marker divIcon reset */
 .kkp-marker-pin {
   background: transparent;
   border: none;
+}
+
+/* ==========================================================================
+   Marquee Logo / App Scroller (adapted from MarqueeLogoScroller)
+   ========================================================================== */
+@keyframes kkp-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 0;
+  animation: kkp-marquee var(--marquee-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    padding: 1rem;
+    will-change: auto;
+  }
+  .marquee-track [data-marquee-clone="true"] {
+    display: none;
+  }
 }

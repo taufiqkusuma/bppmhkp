@@ -39,22 +39,22 @@
 
   const STATUS_CONFIG = {
     "Eksisting": {
-      color: "#0E7490",
+      color: "#0F5A9E",
       badgeClass:
-        "bg-teal-50 text-[#0E7490] border-teal-200 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800",
-      dotColor: "#0E7490",
+        "bg-[#EAF2FB] text-[#083169] border-[#BFD7F2] dark:bg-[#0D4A8B]/50 dark:text-[#D5E7FC] dark:border-[#1E5AA3]",
+      dotColor: "#0F5A9E",
     },
     "Terdaftar e-KNMP": {
-      color: "#0E7490",
+      color: "#0F5A9E",
       badgeClass:
-        "bg-teal-50 text-[#0E7490] border-teal-200 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800",
-      dotColor: "#0E7490",
+        "bg-[#EAF2FB] text-[#083169] border-[#BFD7F2] dark:bg-[#0D4A8B]/50 dark:text-[#D5E7FC] dark:border-[#1E5AA3]",
+      dotColor: "#0F5A9E",
     },
     "Pembangunan": {
-      color: "#D97706",
+      color: "#7F9B10",
       badgeClass:
-        "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800",
-      dotColor: "#D97706",
+        "bg-[#F5F8D6] text-[#3F570E] border-[#D8DF5A] dark:bg-[#C9DE5D]/15 dark:text-[#DBDF6E] dark:border-[#C9DE5D]/45",
+      dotColor: "#9DB816",
     },
     "Usulan": {
       color: "#475569",
@@ -80,9 +80,9 @@
 
   function createPinIcon(fillColor, isOffice = false) {
     const size = isOffice ? 30 : 20;
-    const stroke = isOffice ? "#D97706" : "#FFFFFF";
+    const stroke = isOffice ? "#D8DF5A" : "#FFFFFF";
     const innerDot = isOffice
-      ? `<circle cx="15" cy="14" r="5" fill="#D97706"/>`
+      ? `<circle cx="15" cy="14" r="5" fill="#D8DF5A"/>`
       : `<circle cx="10" cy="10" r="3.2" fill="#FFFFFF"/>`;
 
     const svg = isOffice
@@ -110,13 +110,13 @@
       map.removeLayer(officeMarker);
     }
     officeMarker = L.marker([OFFICE_LOCATION.lat, OFFICE_LOCATION.lng], {
-      icon: createPinIcon("#0B2C5F", true),
+      icon: createPinIcon("#083169", true),
       zIndexOffset: 500,
     }).addTo(map);
 
     officeMarker.bindPopup(`
       <div class="space-y-1.5">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#0B2C5F] dark:text-amber-400">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#0F5A9E] dark:text-[#C9DE5D]">
           Kantor UPT BPPMHKP
         </div>
         <div class="text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -227,7 +227,7 @@
         </div>
         ${
           loc.sumber_koordinat
-            ? `<div class="text-[11px] text-[#0E7490] dark:text-teal-300 font-medium">Koordinat: ${escapeHtml(loc.sumber_koordinat)}</div>`
+            ? `<div class="text-[11px] text-[#0F5A9E] dark:text-[#C9DE5D] font-medium">Koordinat: ${escapeHtml(loc.sumber_koordinat)}</div>`
             : ""
         }
         <p class="text-xs text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-700 leading-relaxed">
@@ -288,7 +288,7 @@
           <button
             type="button"
             id="knmp-clear-filters-inline"
-            class="cursor-pointer text-xs font-semibold text-[#0E7490] dark:text-amber-400 hover:underline"
+            class="cursor-pointer text-xs font-semibold text-[#0F5A9E] dark:text-[#C9DE5D] hover:underline"
           >
             Tampilkan semua wilayah NTT
           </button>
@@ -305,8 +305,8 @@
         const cfg = STATUS_CONFIG[loc.status] || STATUS_CONFIG["Terdaftar e-KNMP"];
         const isSelected = loc.id === selectedId;
         const selectedClass = isSelected
-          ? "border-[#0E7490] bg-sky-50/70 dark:border-amber-500 dark:bg-slate-800/80"
-          : "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F1D32] hover:border-[#0E7490]/60 dark:hover:border-teal-500/60";
+          ? "border-[#0F5A9E] bg-[#EAF2FB] dark:border-[#C9DE5D] dark:bg-[#12325F]"
+          : "border-slate-200 dark:border-[#1C4273] bg-white dark:bg-[#0B2547] hover:border-[#1669B9] dark:hover:border-[#C9DE5D]/70";
 
         const subtitle =
           loc.kecamatan && loc.kecamatan !== "-"
@@ -317,7 +317,7 @@
           <button
             type="button"
             data-knmp-id="${escapeHtml(loc.id)}"
-            class="w-full text-left cursor-pointer rounded-lg border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] ${selectedClass}"
+            class="w-full text-left cursor-pointer rounded-lg border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9DE5D] ${selectedClass}"
           >
             <div class="flex items-start justify-between gap-2 mb-1">
               <span class="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">
@@ -344,10 +344,10 @@
     if (!elements.listContainer) return;
     elements.listContainer.querySelectorAll("button[data-knmp-id]").forEach((btn) => {
       const isSelected = btn.dataset.knmpId === selectedId;
-      btn.classList.toggle("border-[#0E7490]", isSelected);
-      btn.classList.toggle("bg-sky-50/70", isSelected);
-      btn.classList.toggle("dark:border-amber-500", isSelected);
-      btn.classList.toggle("dark:bg-slate-800/80", isSelected);
+      btn.classList.toggle("border-[#0F5A9E]", isSelected);
+      btn.classList.toggle("bg-[#EAF2FB]", isSelected);
+      btn.classList.toggle("dark:border-[#C9DE5D]", isSelected);
+      btn.classList.toggle("dark:bg-[#12325F]", isSelected);
     });
   }
 
