@@ -4,6 +4,12 @@ on:
   schedule:
     # Berjalan otomatis setiap hari pukul 06:00 WITA (22:00 UTC)
     - cron: "0 22 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "htdocs/**"
+      - ".github/workflows/sync-kkp.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,6 +33,7 @@ jobs:
         run: pip install pillow
 
       - name: Run official KKP & e-KNMP sync script
+        continue-on-error: true
         run: python scripts/sync_kkp.py --download-assets
 
       - name: Commit updated JSON and assets if changed

@@ -61,16 +61,24 @@ def now_wita_iso() -> tuple[str, str]:
     return dt.isoformat(timespec="seconds"), dt.strftime("%d %b %Y, %H:%M WITA")
 
 
-def http_get(url: str, timeout: int = 20, accept: str = "*/*") -> bytes:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "SPPMHKP-Kupang-Portal-Sync/2.0 (sppmhkp.kupang@kkp.go.id)",
-            "Accept": accept,
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+def http_get(url: str, timeout: int = 25, accept: str = "*/*", retries: int = 2) -> bytes:
+    last_err: Exception | None = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "SPPMHKP-Kupang-Portal-Sync/2.0 (sppmhkp.kupang@kkp.go.id)",
+                    "Accept": accept,
+                },
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as exc:
+            last_err = exc
+            if attempt < retries:
+                time.sleep(2.0)
+    raise RuntimeError(f"Gagal mengakses {url}: {last_err}")
 
 
 def sync_profile(download_assets: bool = False) -> dict:
@@ -343,14 +351,20 @@ def main() -> None:
     parser.add_argument("--download-assets", action="store_true", help="Perbarui foto Kepala Stasiun WebP.")
     args = parser.parse_args()
 
-    profile = sync_profile(download_assets=args.download_assets)
-    print(f"[OK] profile.json disinkronkan: {profile['pimpinan']['nama']} ({profile['meta']['synced_label']})")
+    try:
+        profile = sync_profile(download_assets=args.download_assets)
+        print(f"[OK] profile.json disinkronkan: {profile['pimpinan']['nama']} ({profile['meta']['synced_label']})")
+    except Exception as exc:
+        print(f"[WARN] Sinkronisasi profile.json dilewati (pakai cache lokal): {exc}")
 
-    knmp = sync_knmp(use_nominatim=not args.no_nominatim)
-    print(
-        f"[OK] knmp-ntt.json disinkronkan: {knmp['meta']['total_ntt']} titik NTT "
-        f"(dari {knmp['meta']['total_nasional']} titik nasional)"
-    )
+    try:
+        knmp = sync_knmp(use_nominatim=not args.no_nominatim)
+        print(
+            f"[OK] knmp-ntt.json disinkronkan: {knmp['meta']['total_ntt']} titik NTT "
+            f"(dari {knmp['meta']['total_nasional']} titik nasional)"
+        )
+    except Exception as exc:
+        print(f"[WARN] Sinkronisasi knmp-ntt.json dilewati (pakai cache lokal): {exc}")
 
 
 if __name__ == "__main__":

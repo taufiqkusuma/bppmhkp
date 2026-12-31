@@ -46,5 +46,13 @@
     "deskripsi": "Repositori digital surat masuk, surat keluar, dan dokumen arsip kedinasan SPPMHKP Kupang.",
     "url": "https://sites.google.com/view/siarsip-bppmhkp/si-arsip",
     "icon": "archive"
+  },
+  {
+    "id": "form-lkesdma",
+    "nama": "FORM LKESDMA",
+    "kategori": "Persuratan",
+    "deskripsi": "Evaluasi berkala berbasis LKE Zona Integritas bagi pegawai BPPMHKP Kupang, cepat, terstruktur, dan tersimpan otomatis.",
+    "url": "https://sites.google.com/view/form-lkesdma",
+    "icon": "file-text"
   }
 ]
